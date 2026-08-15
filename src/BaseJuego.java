@@ -9,8 +9,8 @@ public abstract class BaseJuego implements InterfazJuego{
 
     public BaseJuego(){
         intentosDisponibles=cantidadIntentos;
-        ArrayList letras = new ArrayList();
-        ArrayList dibujoEtapas = new ArrayList();
+        letras = new ArrayList<Character>();
+        dibujoEtapas = new ArrayList<String>();
     }
 
     public abstract void actualizarPalabra (char letra);
