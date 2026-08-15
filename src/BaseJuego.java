@@ -12,4 +12,9 @@ public abstract class BaseJuego implements InterfazJuego{
         ArrayList letras = new ArrayList();
         ArrayList dibujoEtapas = new ArrayList();
     }
+
+    public abstract void actualizarPalabra (char letra);
+    public abstract boolean verificarLetra(char letra);
+    public abstract boolean determinarGanador();
+
 }
