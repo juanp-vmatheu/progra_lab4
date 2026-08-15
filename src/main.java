@@ -1,5 +1,13 @@
-public class main {
-    public static void main(String[] args) {
+//
+import javax.swing.SwingUtilities;
 
+public class main
+
+{
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            VentanaPrincipal ventana = new VentanaPrincipal();
+            ventana.setVisible(true);
+    });
     }
 }

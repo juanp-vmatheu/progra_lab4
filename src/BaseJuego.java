@@ -16,5 +16,19 @@ public abstract class BaseJuego implements InterfazJuego{
     public abstract void actualizarPalabra (char letra);
     public abstract boolean verificarLetra(char letra);
     public abstract boolean determinarGanador();
+    public abstract String getLetrasAcertadas();
+    public abstract int getIntentosDisponibles();
+    public abstract String getLetrasErradas();
+    public abstract boolean determinarPerdedor();
 
-}
+    public int getCantidadIntentos(){
+        return cantidadIntentos;
+    }
+    public String getPalabraVisual(){
+        return palabraVisual;
+    }
+    public int getEtapaActual() {
+
+        return cantidadIntentos - intentosDisponibles;
+    }}
+
