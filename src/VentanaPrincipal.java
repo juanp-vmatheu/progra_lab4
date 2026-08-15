@@ -56,6 +56,7 @@ public class VentanaPrincipal extends JFrame {
             return;
         }
 
+
         try {
             BaseJuego juego = new JuegoPalabraFija(palabra.trim());
             mostrarJuego(juego);

@@ -80,6 +80,11 @@ public class PanelJuego extends JPanel {
             return;
         }
 
+        if(texto.length()!=1){
+            mostrarMensaje("Solo se permite ingresar 1 letra.", true);
+            return;
+        }
+
         char letra = texto.charAt(0);
 
         try {
