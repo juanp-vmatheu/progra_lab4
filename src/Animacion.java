@@ -71,6 +71,8 @@ public class Animacion extends JPanel {
         }
         if(erroresMostrados >= 5){
             dibujo.drawLine(120, 145, 140, 190); // pierna derecha
+        }
+        if(erroresMostrados >=6){
             dibujo.drawLine(120, 145, 100, 190); // pierna izquierda
         }
 
@@ -88,6 +90,7 @@ public class Animacion extends JPanel {
                 dibujarLineaParcial(dibujo, 120, 105, 95, 125); //brazo izquierdo
             } else if(siguienteParte == 5){
                 dibujarLineaParcial(dibujo, 120, 145, 140, 190);//pierna derecha
+            }else if(siguienteParte==6){
                 dibujarLineaParcial(dibujo, 120, 145, 100, 190);//pierna izquierda
             }
         }
