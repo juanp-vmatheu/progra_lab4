@@ -1,4 +1,4 @@
 public interface InterfazJuego {
     void establecerPalabra(String palabra);
-    void jugarPartida();
+    void jugarPartida(char letra) throws LetraInvalidaException, LetraRepetidaException;
 }
