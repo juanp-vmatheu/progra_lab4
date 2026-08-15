@@ -2,13 +2,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Animacion extends JPanel {
 
-    private int erroresA;      // errores que ya se confirmaron
-    private int erroresMostrados; // errores que ya se dibujaron (va subiendo de a uno)
+    private int erroresA;   //errores actuales   
+    private int erroresMostrados;  //errores ya dibujados
     private Timer timer;
 
     public Animacion(){
@@ -30,7 +28,7 @@ public class Animacion extends JPanel {
 
     public void seterroresA(int errores){
         this.erroresA = errores;
-        timer.start(); // arranca a dibujar de a una parte por vez hasta llegar a errores
+        timer.start();
     }
 
     public void reiniciar(){
@@ -47,9 +45,9 @@ public class Animacion extends JPanel {
         dibujo.setStroke(new BasicStroke(3));
         dibujo.setColor(Color.BLACK);
 
-        dibujo.drawLine(20, 220, 130, 220);
-        dibujo.drawLine(45, 220, 45, 30);
-        dibujo.drawLine(45, 30, 120, 30);
+        dibujo.drawLine(20, 220, 130, 220);//base
+        dibujo.drawLine(45, 220, 45, 30);//palo vertical
+        dibujo.drawLine(45, 30, 120, 30);//palo horizontal
         dibujo.drawLine(120, 30, 120, 55); // cuerda
 
         if(erroresMostrados >= 1){
