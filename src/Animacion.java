@@ -5,8 +5,9 @@ import java.awt.event.ActionEvent;
 
 public class Animacion extends JPanel {
 
-    private int erroresA;   //errores actuales   
-    private int erroresMostrados;  //errores ya dibujados
+    private int erroresA;   //errores actuales
+    private int erroresMostrados;  //errores ya dibujados completos
+    private double progreso;  //0.0 a 1.0, cuanto va dibujado de la parte actual
     private Timer timer;
 
     public Animacion(){
@@ -14,10 +15,14 @@ public class Animacion extends JPanel {
         setMinimumSize(new Dimension(200, 300));
         setBackground(Color.WHITE);
 
-        timer = new Timer(300, new ActionListener(){
+        timer = new Timer(20, new ActionListener(){
             public void actionPerformed(ActionEvent e){
                 if(erroresMostrados < erroresA){
-                    erroresMostrados++;
+                    progreso = progreso + 0.05; 
+                    if(progreso >= 1.0){
+                        progreso = 0.0;
+                        erroresMostrados++; 
+                    }
                     repaint();
                 } else {
                     timer.stop();
@@ -35,6 +40,7 @@ public class Animacion extends JPanel {
         timer.stop();
         erroresA = 0;
         erroresMostrados = 0;
+        progreso = 0.0;
         repaint();
     }
 
@@ -50,6 +56,7 @@ public class Animacion extends JPanel {
         dibujo.drawLine(45, 30, 120, 30);//palo horizontal
         dibujo.drawLine(120, 30, 120, 55); // cuerda
 
+        //partes ya completas se dibujan enteras
         if(erroresMostrados >= 1){
             dibujo.drawOval(100, 55, 40, 40); // cabeza
         }
@@ -66,5 +73,30 @@ public class Animacion extends JPanel {
             dibujo.drawLine(120, 145, 140, 190); // pierna derecha
             dibujo.drawLine(120, 145, 100, 190); // pierna izquierda
         }
+
+        //crecimiento
+        if(erroresMostrados < erroresA){
+            int siguienteParte = erroresMostrados + 1;
+            if(siguienteParte == 1){
+                int angulo = (int)(360 * progreso);
+                dibujo.drawArc(100, 55, 40, 40, 90, angulo); // cabeza 
+            } else if(siguienteParte == 2){
+                dibujarLineaParcial(dibujo, 120, 95, 120, 145);//cuerpo
+            } else if(siguienteParte == 3){
+                dibujarLineaParcial(dibujo, 120, 105, 145, 125);//brazo derecho
+            } else if(siguienteParte == 4){
+                dibujarLineaParcial(dibujo, 120, 105, 95, 125); //brazo izquierdo
+            } else if(siguienteParte == 5){
+                dibujarLineaParcial(dibujo, 120, 145, 140, 190);//pierna derecha
+                dibujarLineaParcial(dibujo, 120, 145, 100, 190);//pierna izquierda
+            }
+        }
+    }
+
+    //dibuja en base a progreso
+    private void dibujarLineaParcial(Graphics2D dibujo, int x1, int y1, int x2, int y2){
+        int xActual = x1 + (int)((x2 - x1) * progreso);
+        int yActual = y1 + (int)((y2 - y1) * progreso);
+        dibujo.drawLine(x1, y1, xActual, yActual);
     }
 }
